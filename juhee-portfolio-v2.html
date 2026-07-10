@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Juhee Kim — Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Staatliches&family=Plaster&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    /* palette taken directly from the Provence colors swatch */
+    --cream:#E1DCCA;
+    --blue:#1E459F;
+    --red:#CF2A2A;
+    --yellow:#FABD32;
+    --ink:#171717;
+    --page:#FAF8F3;
+    --line:rgba(23,23,23,0.16);
+    --font-display:'Big Shoulders Display', sans-serif;
+    --font-head:'Bricolage Grotesque', sans-serif;
+    --font-body:'Bricolage Grotesque', sans-serif;
+    --font-mono:'Staatliches', sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth; background:var(--page); color-scheme:light;}
+  body{margin:0; background:var(--page); color:var(--ink); font-family:var(--font-body); line-height:1.6; -webkit-font-smoothing:antialiased; color-scheme:light;}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}}
+  a{color:inherit;}
+  /* Reset native button chrome so iOS/Android dark-mode form-control styling can never paint these black */
+  button{
+    font:inherit; color:inherit; margin:0; cursor:pointer;
+    -webkit-appearance:none; appearance:none;
+    background-color:transparent; background-image:none;
+    border:none;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 clamp(24px,6vw,64px);}
+
+  /* ---------- VIEW SWITCHING ---------- */
+  .view{display:none; background:var(--page); min-height:100svh;}
+  .view.active{display:block; animation:fadeUp .4s ease;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+
+  .home-link{position:fixed; top:18px; left:18px; z-index:200; display:none; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:15px; letter-spacing:.03em; text-transform:uppercase;
+    background:var(--page); border:2px solid var(--ink); padding:9px 14px;}
+  .home-link:hover{background:var(--ink); color:var(--page);}
+  body.inner .home-link{display:inline-flex;}
+
+  /* =========================================================
+     HOME — POSTER (matches the reference: circle / square / bar+dot / wordmark / triangles)
+     ========================================================= */
+  .poster-wrap{min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px;}
+  .poster-card{position:relative; width:min(97vw,660px); aspect-ratio:3/4; background:var(--cream); border-radius:14px;
+    box-shadow:0 24px 70px rgba(23,23,23,0.16); overflow:hidden; container-type:inline-size;}
+
+  .pshape{position:absolute; border:none; padding:0; background:none; cursor:pointer;}
+  .pshape:focus-visible{outline:3px solid var(--ink); outline-offset:4px;}
+
+  .sh-circle{top:4%; left:5%; width:45%; aspect-ratio:1/1; border-radius:50%; background:var(--red); transition:transform .2s ease;}
+  .sh-circle:hover, .sh-circle:focus-visible{transform:scale(1.03);}
+
+  .sh-square{top:3%; right:4%; width:45%; height:27%; background:var(--yellow); transition:transform .2s ease;}
+  .sh-square:hover, .sh-square:focus-visible{transform:scale(1.03);}
+
+  .sh-tri-blue{bottom:3%; left:4%; right:4%; width:auto; height:32%; background:var(--blue);
+    clip-path:polygon(0 0, 0 100%, 100% 100%); transition:transform .2s ease;}
+  .sh-tri-blue:hover, .sh-tri-blue:focus-visible{transform:translateY(-4px);}
+
+  .word-btn{position:absolute; top:33%; left:5%; right:5%; text-align:left; z-index:5;}
+  .word-btn h1{font-family:var(--font-display); font-weight:900; color:var(--ink); text-transform:uppercase;
+    font-size:clamp(38px,13vw,92px); line-height:0.88; margin:0; letter-spacing:0.01em;}
+  .word-btn h1{font-size:clamp(38px,19cqw,92px);}
+  .word-btn:hover h1, .word-btn:focus-visible h1{ color:var(--blue); }
+
+  .tap-caption{margin-top:2px; text-align:center; font-family:'Plaster', sans-serif; font-weight:400; font-size:38px;
+    letter-spacing:.1em; color:var(--red); text-transform:uppercase;}
+
+  @media (max-width:420px){
+    .word-btn{top:34%;}
+  }
+
+  /* =========================================================
+     INNER PANELS
+     ========================================================= */
+  .panel-head{padding:110px 0 46px; padding-left:clamp(8px,4vw,40px);}
+  .panel-bar{width:56px; height:8px; margin-bottom:20px;}
+  .bar-red{background:var(--red);} .bar-yellow{background:var(--yellow);} .bar-blue{background:var(--blue);} .bar-ink{background:var(--ink);}
+  .panel-eyebrow{font-family:var(--font-mono); font-size:15px; letter-spacing:.05em; text-transform:uppercase; color:rgba(23,23,23,0.6); margin:0 0 10px;}
+  .panel-title{font-family:var(--font-display); font-weight:900; font-size:clamp(42px,9.5vw,84px); margin:0; color:var(--ink); text-transform:uppercase; letter-spacing:0.01em;}
+  .panel-body{padding-bottom:100px;}
+
+  .project-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .project-card{position:relative; background:var(--page); border:3px solid var(--ink); overflow:hidden;}
+  .project-bar{height:9px;}
+  .p-red .project-bar{background:var(--red);} .p-blue .project-bar{background:var(--blue);} .p-yellow .project-bar{background:var(--yellow);} .p-ink .project-bar{background:var(--ink);}
+  .project-body{padding:24px 26px 26px;}
+  .project-tag{font-family:var(--font-mono); font-size:14px; letter-spacing:.03em; text-transform:uppercase; margin-bottom:10px; display:block; font-weight:600;}
+  .p-red .project-tag{color:var(--red);} .p-blue .project-tag{color:var(--blue);} .p-yellow .project-tag{color:#8a6400;} .p-ink .project-tag{color:var(--ink);}
+  .project-card h3{font-family:var(--font-head); font-weight:700; font-size:19px; margin:0 0 10px; line-height:1.25; color:var(--ink);}
+  .project-card p{font-size:14.5px; margin:0 0 16px; color:#3a3a3a;}
+  .stack-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+  .stack-row span{font-family:var(--font-mono); font-size:13px; letter-spacing:.02em; padding:4px 10px; border:1px solid var(--line); color:var(--ink);}
+  .gh-link{display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:14px; font-weight:600; text-transform:uppercase; letter-spacing:.02em; padding:8px 14px; border:2px solid var(--ink); text-decoration:none; color:var(--ink);}
+  .gh-link:hover{background:var(--ink); color:var(--page);}
+  @media (max-width:760px){.project-grid{grid-template-columns:1fr;}}
+
+  .career-block{margin-bottom:48px;}
+  .career-block h3.sub{font-family:var(--font-mono); font-size:16px; letter-spacing:.04em; text-transform:uppercase; color:rgba(23,23,23,0.6); margin:0 0 18px;}
+  .tl-item{border-left:3px solid var(--ink); padding-left:20px; margin-bottom:28px;}
+  .tl-date{font-family:var(--font-mono); font-size:14px; letter-spacing:.02em; color:rgba(23,23,23,0.6); display:block; margin-bottom:4px;}
+  .tl-item h4{font-family:var(--font-head); font-weight:700; font-size:18px; margin:0 0 2px; color:var(--ink);}
+  .tl-item .org{font-size:14px; color:rgba(23,23,23,0.7); display:block; margin-bottom:8px;}
+  .tl-item p{font-size:14.5px; margin:0; max-width:600px; color:#3a3a3a;}
+  .edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .edu-card{background:var(--page); border:3px solid var(--ink); padding:18px 20px;}
+  .edu-card h4{font-family:var(--font-head); font-weight:700; font-size:16px; margin:6px 0 4px; color:var(--ink);}
+  .edu-card .org{font-size:13px; color:rgba(23,23,23,0.7);}
+  .cert-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+  .cert-row span{font-family:var(--font-mono); font-size:14px; letter-spacing:.02em; padding:8px 15px; border:2px solid var(--ink); color:var(--ink);}
+  @media (max-width:760px){.edu-grid{grid-template-columns:1fr;}}
+
+  .award-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .award-card{background:var(--page); border:3px solid var(--ink); border-left:10px solid var(--blue); padding:20px 22px;}
+  .award-card .prize{font-family:var(--font-mono); font-size:14px; color:var(--blue); text-transform:uppercase; letter-spacing:.02em; display:block; margin-bottom:8px; font-weight:600;}
+  .award-card h4{font-family:var(--font-head); font-weight:700; font-size:16px; margin:0 0 6px; color:var(--ink);}
+  .award-card p{font-size:13.5px; color:#3a3a3a; margin:0;}
+  @media (max-width:760px){.award-grid{grid-template-columns:1fr;}}
+
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:46px; align-items:start;}
+  .about-grid p{font-size:18px; max-width:560px; color:var(--ink);}
+  .chip-list{display:flex; flex-direction:column; gap:12px;}
+  .chip{font-family:var(--font-mono); font-size:15px; letter-spacing:.02em; padding:11px 15px; border:2px solid var(--ink); display:flex; align-items:center; gap:10px; color:var(--ink);}
+  .chip .mk{width:9px; height:9px; flex:none;}
+  .chip:nth-child(1) .mk{background:var(--red); border-radius:50%;}
+  .chip:nth-child(2) .mk{background:var(--yellow);}
+  .chip:nth-child(3) .mk{background:var(--blue); border-radius:50%;}
+  .chip:nth-child(4) .mk{background:var(--ink);}
+  .contact-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-top:32px;}
+  .btn{font-family:var(--font-mono); font-weight:600; font-size:15px; letter-spacing:.02em; text-transform:uppercase; padding:14px 22px; text-decoration:none; border:3px solid var(--ink); display:inline-flex; align-items:center; gap:8px;}
+  .btn-primary{background:var(--ink); color:var(--page);}
+  .btn-primary:hover{background:var(--red); border-color:var(--red);}
+  .btn-ghost{background:transparent; color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--page);}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+
+  footer{text-align:center; padding:22px 0; font-family:var(--font-mono); font-size:14px; letter-spacing:.02em; color:rgba(23,23,23,0.5);}
+</style>
+</head>
+<body>
+
+<button class="home-link" id="homeLink" data-nav="home">
+  <span style="width:9px;height:9px;background:var(--red);border-radius:50%;display:inline-block;"></span>
+  Juhee Kim
+</button>
+
+<!-- ============ HOME / POSTER ============ -->
+<section class="view active" id="home">
+  <div class="poster-wrap">
+    <div class="poster-card">
+      <button class="pshape sh-circle" data-nav="portfolio" aria-label="Go to Portfolio"></button>
+      <button class="pshape sh-square" data-nav="career" aria-label="Go to Career"></button>
+      <button class="pshape sh-tri-blue" data-nav="recognition" aria-label="Go to Recognition"></button>
+
+      <button class="word-btn" data-nav="about" aria-label="About and contact">
+        <h1>JUHEE<br>KIM</h1>
+      </button>
+    </div>
+    <p class="tap-caption">TAP, ASAP</p>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section class="view" id="portfolio">
+  <div class="wrap panel-head">
+    <div class="panel-bar bar-red"></div>
+    <p class="panel-eyebrow">01 · Things I've built</p>
+    <h2 class="panel-title">portfolio</h2>
+  </div>
+  <div class="wrap panel-body">
+    <div class="project-grid">
+
+      <div class="project-card p-red">
+        <div class="project-bar"></div>
+        <div class="project-body">
+          <span class="project-tag">Personal Project · Data Science</span>
+          <h3>AI-based franchise optimization system</h3>
+          <p>A system that watches franchise sales for anomalies, forecasts inventory needs with a BERT-based model, and folds in customer feedback. It's built to help store managers catch problems before they become losses.</p>
+          <div class="stack-row"><span>Python</span><span>BERT</span><span>Anomaly Detection</span></div>
+          <a href="https://github.com/Juhee091/data2025" class="gh-link" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card p-blue">
+        <div class="project-bar"></div>
+        <div class="project-body">
+          <span class="project-tag">Personal Project · Machine Learning</span>
+          <h3>Beer Match</h3>
+          <p>A recommendation engine that matches drinkers to beers based on taste preferences, built on Kaggle data. The idea came from watching real shoppers choose beer on the retail floor at Heineken.</p>
+          <div class="stack-row"><span>Python</span><span>Recommender Systems</span><span>Kaggle</span></div>
+          <a href="https://github.com/Juhee091/BeerMatch" class="gh-link" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card p-yellow">
+        <div class="project-bar"></div>
+        <div class="project-body">
+          <span class="project-tag">Hackathon</span>
+          <h3>Bosch AI Classification System</h3>
+          <p>Built during a hackathon for Bosch, this is an AI classification system that scans business data and flags hidden personal information before it becomes a GDPR problem. I built the FastAPI service that runs incoming data through a Presidio-based PII classifier and logs every flag to SQLite.</p>
+          <div class="stack-row"><span>FastAPI</span><span>SQLite</span><span>Presidio</span></div>
+          <a href="https://github.com/AstouK/Techon_GDPR" class="gh-link" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card p-ink">
+        <div class="project-bar"></div>
+        <div class="project-body">
+          <span class="project-tag">Corporate Campus Challenge · RECARO</span>
+          <h3>Business-class seat concept for elderly passengers</h3>
+          <p>Working with RECARO Aircraft Seating, I led the early research: interviews, affinity mapping, and stakeholder mapping. From there I moved into UI prototyping, 3D modeling, and the final stakeholder presentation.</p>
+          <div class="stack-row"><span>User Research</span><span>Prototyping</span><span>3D Modeling</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <footer>© 2026 Juhee Kim</footer>
+</section>
+
+<!-- ============ CAREER ============ -->
+<section class="view" id="career">
+  <div class="wrap panel-head">
+    <div class="panel-bar bar-yellow"></div>
+    <p class="panel-eyebrow">02 · Where I've worked &amp; studied</p>
+    <h2 class="panel-title">career</h2>
+  </div>
+  <div class="wrap panel-body">
+
+    <div class="career-block">
+      <h3 class="sub">Education</h3>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <span class="tl-date">2025 – present</span>
+          <h4>B.Sc. Management and Data Science</h4>
+          <span class="org">Technical University of Munich, Campus Heilbronn</span>
+        </div>
+        <div class="edu-card">
+          <span class="tl-date">2024 – 2025</span>
+          <h4>B.Sc. Data Science</h4>
+          <span class="org">Dongduk Women's University</span>
+        </div>
+      </div>
+      <div class="cert-row">
+        <span>Advanced Data Analytics · Semi-Professional</span>
+        <span>Microsoft Certified: Azure AI Fundamentals</span>
+      </div>
+    </div>
+
+    <div class="career-block">
+      <h3 class="sub">Experience</h3>
+      <div class="tl-item">
+        <span class="tl-date">09/2024 – 08/2025 · 12h/week</span>
+        <h4>Bakery Sales Manager</h4>
+        <span class="org">Tours les jours</span>
+        <p>Managed franchise operations and product organization for a busy bakery franchise location.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">05/2025 – 06/2025 · 16h/week</span>
+        <h4>Brand Promotion Assistant</h4>
+        <span class="org">Heineken Korea</span>
+        <p>Promoted Heineken at major retail stores and analyzed competitor marketing and sales data to refine promotional strategy and enhance brand visibility.</p>
+      </div>
+    </div>
+
+  </div>
+  <footer>© 2026 Juhee Kim</footer>
+</section>
+
+<!-- ============ RECOGNITION ============ -->
+<section class="view" id="recognition">
+  <div class="wrap panel-head">
+    <div class="panel-bar bar-blue"></div>
+    <p class="panel-eyebrow">03 · Certificates &amp; awards</p>
+    <h2 class="panel-title">recognition</h2>
+  </div>
+  <div class="wrap panel-body">
+    <div class="award-grid">
+      <div class="award-card">
+        <span class="prize">1st Prize · 2024 Dongduk Presentation Competition</span>
+        <h4>Modeling "eternity"</h4>
+        <p>A data-driven ML approach to modeling the concept of eternity.</p>
+      </div>
+      <div class="award-card">
+        <span class="prize">2nd Prize · 2024 Data Science Idea Competition</span>
+        <h4>Against harmful content</h4>
+        <p>An AI solution proposed to counter harmful online content.</p>
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Juhee Kim</footer>
+</section>
+
+<!-- ============ ABOUT + CONTACT ============ -->
+<section class="view" id="about">
+  <div class="wrap panel-head">
+    <div class="panel-bar bar-ink"></div>
+    <p class="panel-eyebrow">About &amp; contact</p>
+    <h2 class="panel-title">hi, i'm juhee</h2>
+  </div>
+  <div class="wrap panel-body">
+    <div class="about-grid">
+      <div>
+        <p>I'm drawn to the places where a spreadsheet stops being enough, where data has to make a case, or own up to what it's missing. I think a lot about whether the systems we build are actually trying to do good, and whether the people training them are willing to say no. Doing business across cultures and languages is something I find genuinely interesting, not just a topic from a textbook. And when I get a dataset in front of me, the real job is finding the version of the story that's actually true, then figuring out how to show it instead of just stating it.</p>
+        <div class="contact-ctas">
+          <a href="mailto:datayui05@gmail.com" class="btn btn-primary">datayui05@gmail.com</a>
+          <a href="https://www.linkedin.com/in/datayui/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="chip-list">
+        <span class="chip"><span class="mk"></span>Sustainability &amp; Impact Data</span>
+        <span class="chip"><span class="mk"></span>AI Ethics &amp; Responsible AI</span>
+        <span class="chip"><span class="mk"></span>Cross-Cultural Business &amp; Globalization</span>
+        <span class="chip"><span class="mk"></span>Data Storytelling &amp; Visualization</span>
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Juhee Kim</footer>
+</section>
+
+<script>
+  var views = document.querySelectorAll('.view');
+  var navEls = document.querySelectorAll('[data-nav]');
+
+  function goTo(id){
+    views.forEach(function(v){ v.classList.toggle('active', v.id === id); });
+    document.body.classList.toggle('inner', id !== 'home');
+    window.scrollTo(0,0);
+  }
+
+  navEls.forEach(function(el){
+    el.addEventListener('click', function(){ goTo(el.getAttribute('data-nav')); });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ goTo('home'); }
+  });
+</script>
+
+</body>
+</html>
